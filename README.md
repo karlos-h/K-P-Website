@@ -76,7 +76,7 @@ GitHub Actions runs ESLint and a production build on every push and pull request
 
 ## Release history
 
-Every release is tagged and described in [CHANGELOG.md](CHANGELOG.md).
+Every release is described in [CHANGELOG.md](CHANGELOG.md), and releases from v5.15.0 onwards are tagged.
 
 ## Licence
 
