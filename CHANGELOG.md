@@ -10,6 +10,7 @@ Format: newest version first.
 ### Added
 
 - `frontend/public/email/kp-signature-banner.png`, the banner used in the events@kavapyramids.com Gmail signature. It is served at kavapyramids.com/email/kp-signature-banner.png, so keep the path stable or the signature image breaks.
+- `frontend/public/email/signature.html`, the signature itself, for copying into Gmail settings. Marked noindex.
 
 ## v5.34.9 — Remove the hidden footer link
 
