@@ -3,7 +3,7 @@ import { Mail, Shield, Database, Users, ShieldCheck, BarChart3, ScrollText, Came
 import { revealProps } from "../lib/motion";
 
 // Set manually — only update this string when the policy content actually changes.
-const LAST_UPDATED = "29 July 2026";
+const LAST_UPDATED = "23 December 2026";
 
 const THIRD_PARTIES = [
   { name: "Supabase", role: "Hosting, database, and file storage for this website." },
@@ -12,6 +12,8 @@ const THIRD_PARTIES = [
   { name: "SociableKit", role: "Powers the TikTok feed embedded on this site." },
   { name: "YouTube", role: "Powers embedded video players." },
   { name: "SoundCloud", role: "Powers embedded audio players." },
+  { name: "Netlify", role: "Hosts this website." },
+  { name: "Resend", role: "Emails us your booking enquiry when you submit it." },
 ];
 
 function Section({ icon: Icon, label, title, children, dark }) {
@@ -70,7 +72,6 @@ export default function PrivacyPolicyPage() {
           </p>
           <ul style={{ display: "grid", gap: "0.6rem", paddingLeft: "1.2rem" }}>
             <li>Submit a booking enquiry through this site</li>
-            <li>Request our EPK (Electronic Press Kit)</li>
             <li>Unlock the Media Hub photo gallery</li>
             <li>Submit a photo through Crowd POV, our attendee photo-sharing feature</li>
             <li>Purchase a ticket to one of our shows through Humanitix</li>
@@ -81,7 +82,7 @@ export default function PrivacyPolicyPage() {
         <Section icon={Shield} label="Purpose" title="Why We Collect It" dark>
           <p>
             We use this information to respond to enquiries and bookings, and to deliver the
-            content you requested (such as the EPK or event photos). If you submit a photo through
+            content you requested (such as event photos). If you submit a photo through
             Crowd POV, we also use your email and the photo to review the submission before
             deciding whether to publish it. Only with your consent do we
             use it to send occasional updates about upcoming shows via our mailing list.
@@ -187,8 +188,6 @@ export default function PrivacyPolicyPage() {
         <p className="wordmark">KAVA &amp; PYRAMIDS</p>
         <p>Christchurch, New Zealand · events@kavapyramids.com</p>
         <div className="footer__links">
-          <a href="/media-hub">Photo Hub</a>
-          <a href="/epk">Press Kit</a>
           <a href="/privacy-policy">Privacy Policy</a>
         </div>
         <small>© {new Date().getFullYear()} Kava &amp; Pyramids. All rights reserved.</small>

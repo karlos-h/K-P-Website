@@ -5,6 +5,30 @@ Format: newest version first.
 
 ---
 
+## v5.35.0 — Simpler navigation, a new Our Story, security fixes
+
+### Added
+- **Content Security Policy** in `netlify.toml`, limited to the hosts the site uses
+- **Migration 040** caps what the public can write: 20 enquiries an hour, 100 photos waiting for review, 5 MB per photo, plus length and email checks. Not applied to production by this release; it needs running separately
+
+### Changed
+- **Navigation** is now Home, Events, About, Watch, Listen and Gallery, with Book Us as the only contact button
+- **Photo Hub is now the Media Hub**, opened from the Gallery section
+- **Our Story** and the timeline rewritten in the duo's own voice
+- **Events** opens on past shows when nothing is coming up
+- **Enquiry form** no longer requires a company or venue
+- **Admin sessions** last for one browser tab, so admins sign in again after closing it
+- **Privacy policy** lists Netlify and Resend
+
+### Removed
+- **Press kit** page, download and every mention of it. `/epk` and the old PDF address redirect to the contact form
+
+### Fixed
+- Database error text no longer shows to visitors
+- Mailing list CSV export neutralises spreadsheet formulas
+- `/#contact` links land on the form while the page is still loading
+- Dependency vulnerabilities reported by `npm audit`
+
 ## v5.34.10 — Email signature banner
 
 ### Added

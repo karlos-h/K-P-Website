@@ -6,7 +6,7 @@
 
 **Live site:** [kavapyramids.com](https://kavapyramids.com)
 
-The booking, press and media site for Kava & Pyramids, a DJ duo from Christchurch, New Zealand. Promoters can send a booking enquiry and download a press kit. Fans can find upcoming shows, play mixes and sets, browse event photos and submit their own.
+The booking, press and media site for Kava & Pyramids, a DJ duo from Christchurch, New Zealand. Promoters can send a booking enquiry. Fans can find upcoming shows, play mixes and sets, browse event photos and submit their own.
 
 Designed and built by [Karlos Hennings](https://www.linkedin.com/in/karlos-hennings-744a46253), one half of the duo, with AI coding assistance (Claude Code). Karlos set the requirements, made the product decisions and tested the features on the live site.
 
@@ -15,7 +15,6 @@ Designed and built by [Karlos Hennings](https://www.linkedin.com/in/karlos-henni
 - Upcoming and past shows, with ticket links, driven by the database so a new event needs no code change
 - SoundCloud mixes, a YouTube sets carousel, and Instagram and TikTok feeds
 - A booking enquiry form that emails the duo when someone submits it
-- An electronic press kit with a downloadable PDF
 - A media hub of event photo galleries, including credits and links for each photographer
 - Crowd POV, where people who attended a show submit their own photos for review
 - A private admin dashboard for running events, galleries, venues, enquiries, the mailing list and photo submissions without touching code

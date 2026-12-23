@@ -399,7 +399,7 @@ footer p:not(.wordmark), footer small { color: #46433f; font-size: .68rem; lette
   .nav__toggle { display: block; }
   .nav__links { position: absolute; top: 66px; right: 0; left: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 1.2rem; border-bottom: 1px solid var(--line); background: rgba(8,8,8,.98); }
   .nav__links--open { display: flex; }
-  .nav__links > button:not(.button), .nav__links > .nav__external-link { padding: 1rem; text-align: left; }
+  .nav__links > button:not(.button) { padding: 1rem; text-align: left; }
   .nav__book { margin-top: .5rem; }
   .movement__grid, .about__grid, .press__grid { grid-template-columns: 1fr; }
   .movement__grid { gap: 3.5rem; }
@@ -479,19 +479,6 @@ footer p:not(.wordmark), footer small { color: #46433f; font-size: .68rem; lette
   .login-card { padding: 2.25rem 1.5rem; }
 }
 
-/* ── Nav external links ── */
-/* Matches `.nav__links > button:not(.button)` so these sit inline with, and
-   read identically to, the scroll-to nav buttons. */
-.nav__external-link {
-  padding: .5rem 0;
-  color: #aaa7a0;
-  font-size: .67rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  transition: color .2s ease;
-}
-.nav__external-link:hover { color: var(--gold); }
-
 /* ── Footer links ── */
 .footer__links {
   display: flex;
@@ -515,7 +502,7 @@ footer p:not(.wordmark), footer small { color: #46433f; font-size: .68rem; lette
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
-  margin-top: 3.5rem;
+  margin: 2.5rem 0;
   padding: 2rem 2.5rem;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -665,10 +652,6 @@ footer p:not(.wordmark), footer small { color: #46433f; font-size: .68rem; lette
 }
 .gallery-filter__btn:hover,
 .gallery-filter__btn.active { border-color: var(--gold); color: var(--gold); }
-
-/* ── EPK page ── */
-.epk-page .section { padding: 5rem 0; }
-.epk-page h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); }
 
 /* ── Crowd POV submission modal (Media Hub) ── */
 /* Styled to sit alongside the site's other overlays rather than inheriting from
@@ -1108,49 +1091,6 @@ footer p:not(.wordmark), footer small { color: #46433f; font-size: .68rem; lette
   .tiktok-feed-frame .sk-posts-grid { grid-template-columns: repeat(3, 1fr) !important; }
   .platform-feed__header { justify-content: center; text-align: center; }
 }
-
-/* ── Modal (EPK download gate) ── */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.78);
-  z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  backdrop-filter: blur(4px);
-}
-.modal-card {
-  position: relative;
-  width: min(480px, 100%);
-  padding: 2.5rem 2.25rem;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.5rem;
-}
-.modal-card h3 { font-size: 1.5rem; margin: 0.5rem 0 0.25rem; }
-.modal-card > p { font-size: 0.9rem; margin: 0 0 0.5rem; }
-.modal-card form label span { color: var(--gold); }
-.modal-close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: none;
-  border: none;
-  color: var(--muted);
-  cursor: pointer;
-  padding: 0.25rem;
-  border-radius: 0.25rem;
-  display: flex;
-  transition: color 0.2s;
-}
-.modal-close:hover { color: var(--cream); }
 
 /* ── Event Carousel Lightbox ── */
 .ec-lightbox {
