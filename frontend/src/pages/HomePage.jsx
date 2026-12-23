@@ -550,7 +550,7 @@ function HomePage() {
                   The name is where we come from. One of us is Fijian, the other is Egyptian, and we bring both to every set.
                 </p>
                 <p>
-                  Since then we've held residencies at Original Sin and Kong Bar, played the Rolling Meadows festival, and taken our sound to Auckland, Dunedin and Fiji. In 2026 we played our first Australian show, at Wonderland in Brisbane. We're still the same two friends who started this for fun, and we still love it.
+                  Since then we've held residencies at Original Sin and Kong Bar, played the Rolling Meadows festival, and taken our sound to Auckland and Dunedin. In 2026 we played three shows in Fiji and our first in Australia, at Wonderland in Brisbane. We're still the same two friends who started this for fun, and we still love it.
                 </p>
                 <button className="button button--outline" onClick={() => scrollTo("Contact")}>
                   Book a Show

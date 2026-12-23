@@ -4,8 +4,8 @@ export const TIMELINE = [
   { year: "2018", title: "Where We Met", desc: "Two friends at high school." },
   { year: "2023", title: "Christchurch", desc: "We both moved south to study and started DJing together as a hobby." },
   { year: "2024", title: "Bar 185", desc: "We became Kava & Pyramids and built a crowd one night at a time." },
-  { year: "2025", title: "Going Professional", desc: "Weekly residencies at Original Sin and Kong Bar, plus Rolling Meadows, Auckland, Dunedin and Fiji." },
-  { year: "2026", title: "Australia", desc: "Our first Australian show at Wonderland in Brisbane, and a headline set at Lincoln University's Garden Party." },
+  { year: "2025", title: "Going Professional", desc: "Weekly residencies at Original Sin and Kong Bar, plus Rolling Meadows, Auckland and Dunedin." },
+  { year: "2026", title: "Fiji and Australia", desc: "Three shows in Nadi, our first Australian show at Wonderland in Brisbane, and a headline set at Lincoln University's Garden Party." },
 ];
 
 export const BOOKING_FEATURES = [

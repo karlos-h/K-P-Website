@@ -26,7 +26,7 @@ const YOUTUBE_API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
 // `videos` table are unavailable, so the section never renders empty/broken.
 const PLACEHOLDER_VIDEOS = [
   { id: "placeholder-1", title: "Live Set — Original Sin", genre: "Club Night", youtube_id: null, published_date: null },
-  { id: "placeholder-2", title: "Fiji Tour 2025", genre: "International", youtube_id: null, published_date: null },
+  { id: "placeholder-2", title: "Fiji Tour 2026", genre: "International", youtube_id: null, published_date: null },
   { id: "placeholder-3", title: "Rolling Meadows Festival", genre: "Festival", youtube_id: null, published_date: null },
 ];
 

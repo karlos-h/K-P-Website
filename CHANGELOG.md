@@ -5,11 +5,18 @@ Format: newest version first.
 
 ---
 
+## v5.35.1 — Fiji dates corrected
+
+### Fixed
+- Our Story, the timeline and the Watch placeholder now place the Fiji shows in 2026
+
+---
+
 ## v5.35.0 — Simpler navigation, a new Our Story, security fixes
 
 ### Added
 - **Content Security Policy** in `netlify.toml`, limited to the hosts the site uses
-- **Migration 040** caps what the public can write: 20 enquiries an hour, 100 photos waiting for review, 5 MB per photo, plus length and email checks. Not applied to production by this release; it needs running separately
+- **Migration 040** caps what the public can write: 20 enquiries an hour, 100 photos waiting for review, 5 MB per photo, plus length and email checks. Applied to production on 24 December 2026, after the release
 
 ### Changed
 - **Navigation** is now Home, Events, About, Watch, Listen and Gallery, with Book Us as the only contact button
