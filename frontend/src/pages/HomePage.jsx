@@ -37,11 +37,7 @@ import {
 import { supabase } from "../lib/supabase";
 import { revealProps, sceneProps } from "../lib/motion";
 
-const NAV_LINKS = ["Home", "Events", "About", "Watch", "Listen", "Gallery", "Press Kit", "Contact"];
-const NAV_EXTERNAL = [
-  { label: "MEDIA HUB", href: "/media-hub" },
-  { label: "EPK", href: "/epk" },
-];
+const NAV_LINKS = ["Home", "Events", "About", "Watch", "Listen", "Gallery"];
 
 function useCountUp(target, duration = 1800, active = false) {
   const [count, setCount] = useState(0);
@@ -168,7 +164,7 @@ function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [statsVisible, setStatsVisible] = useState(false);
   const [activeTimeline, setActiveTimeline] = useState(0);
-  const [eventTab, setEventTab] = useState("upcoming");
+  const [eventTab, setEventTab] = useState(null);
   const [heroVideoFailed, setHeroVideoFailed] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -218,6 +214,24 @@ function HomePage() {
     };
 
     fetchData();
+  }, []);
+
+  // Deep links such as /#contact: sections above keep growing as their data
+  // loads, so stay pinned to the target until it settles or the visitor moves.
+  useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (!target) return undefined;
+    const userEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const observer = new ResizeObserver(() => target.scrollIntoView({ behavior: "instant" }));
+    const stop = () => {
+      observer.disconnect();
+      clearTimeout(timer);
+      userEvents.forEach((name) => window.removeEventListener(name, stop));
+    };
+    const timer = setTimeout(stop, 6000);
+    userEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+    observer.observe(document.body);
+    return stop;
   }, []);
 
   useEffect(() => {
@@ -274,7 +288,7 @@ function HomePage() {
         .from("enquiries")
         .insert([{
           name: contactForm.name,
-          company: contactForm.company,
+          company: contactForm.company || null,
           event_type: contactForm.event,
           email: contactForm.email,
           message: contactForm.message,
@@ -285,23 +299,26 @@ function HomePage() {
         setContactForm({ name: "", company: "", event: "", email: "", message: "", website: "" });
       } else {
         console.error("SUPABASE ERROR:", error);
-        alert(error.message);
+        alert("Sorry, that didn't send. Please email us at events@kavapyramids.com.");
       }
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  // The visitor's pick, else upcoming when there is one, else past.
+  const activeTab = eventTab ?? (events.some((event) => event.status === "upcoming") ? "upcoming" : "past");
+
   // Upcoming: soonest date first. Past: most recent first. Undated events sort last either way.
   const filteredEvents = events
-    .filter((event) => event.status === eventTab)
+    .filter((event) => event.status === activeTab)
     .slice()
     .sort((a, b) => {
       const timeA = a.sort_date ? new Date(a.sort_date).getTime() : NaN;
       const timeB = b.sort_date ? new Date(b.sort_date).getTime() : NaN;
       const safeA = Number.isNaN(timeA) ? Infinity : timeA;
       const safeB = Number.isNaN(timeB) ? Infinity : timeB;
-      return eventTab === "upcoming" ? safeA - safeB : safeB - safeA;
+      return activeTab === "upcoming" ? safeA - safeB : safeB - safeA;
     });
   const nextEvent = pickNextEvent(events);
 
@@ -316,11 +333,6 @@ function HomePage() {
             <button key={link} onClick={() => scrollTo(link)}>
               {link}
             </button>
-          ))}
-          {NAV_EXTERNAL.map((item) => (
-            <a key={item.label} href={item.href} className="nav__external-link">
-              {item.label}
-            </a>
           ))}
           <button className="button button--gold nav__book" onClick={() => scrollTo("Contact")}>
             Book Us
@@ -456,10 +468,10 @@ function HomePage() {
               {["upcoming", "past"].map((tab) => (
                 <button
                   key={tab}
-                  className={eventTab === tab ? "is-active" : ""}
+                  className={activeTab === tab ? "is-active" : ""}
                   onClick={() => setEventTab(tab)}
                   role="tab"
-                  aria-selected={eventTab === tab}
+                  aria-selected={activeTab === tab}
                 >
                   {tab === "upcoming" ? "Upcoming Events" : "Past Highlights"}
                 </button>
@@ -499,6 +511,13 @@ function HomePage() {
                 </motion.article>
               ))}
             </div>
+            {!dataLoading && filteredEvents.length === 0 && (
+              <p style={{ color: "var(--muted)", textAlign: "center" }}>
+                {activeTab === "upcoming"
+                  ? "No upcoming shows listed right now. Check back soon, or book us for yours."
+                  : "We couldn't load our past shows. Please refresh the page."}
+              </p>
+            )}
           </Container>
         </section>
 
@@ -520,17 +539,18 @@ function HomePage() {
             <div className="about__grid">
               <motion.div {...revealProps(0, prefersReducedMotion)}>
                 <SectionLabel>Our Story</SectionLabel>
-                <h2>Two friends.<br /><span>One movement.</span></h2>
+                <h2>It started<br /><span>as a hobby.</span></h2>
                 <p>
-                  They found themselves in Christchurch, both studying, both restless. 
-                  DJing started as something to do. It became something to build.
+                  We met at high school in 2018. In 2023 we both moved to Christchurch to study, and we started DJing together. It was a hobby: two mates, a set of decks and a lot of music.
                 </p>
                 <p>
-                  Fijian and Egyptian roots collided in a city at the bottom of the world,
-                  creating a sound and presence that never fits neatly into one box.
+                  Somewhere along the way it turned into something we were passionate about, and something we believed we could succeed in. In 2024 we became Kava &amp; Pyramids and started building a crowd at Bar 185, one night at a time.
                 </p>
                 <p>
-                  What started as a hobby quickly grew into a new sound the duo took to Christchurch's clubs, where they held residencies at Original Sin and Kong Bar. In 2025 that reach grew to Fiji and in 2026, Australia.
+                  The name is where we come from. One of us is Fijian, the other is Egyptian, and we bring both to every set.
+                </p>
+                <p>
+                  Since then we've held residencies at Original Sin and Kong Bar, played the Rolling Meadows festival, and taken our sound to Auckland, Dunedin and Fiji. In 2026 we played our first Australian show, at Wonderland in Brisbane. We're still the same two friends who started this for fun, and we still love it.
                 </p>
                 <button className="button button--outline" onClick={() => scrollTo("Contact")}>
                   Book a Show
@@ -635,17 +655,17 @@ function HomePage() {
               title="On the Road"
               copy="Crowds, travel, festivals, and the moments between sets."
             />
-            {photoPool.length > 0 && <RotatingPhotoGrid photos={photoPool} />}
             <motion.div className="media-hub-cta" {...revealProps(0, prefersReducedMotion)}>
               <div>
-                <p className="section-label">Photo Hub</p>
+                <p className="section-label">Media Hub</p>
                 <h3>Download Event Photos</h3>
                 <p>Browse and download photos from our latest events.</p>
               </div>
               <a className="button button--gold" href="/media-hub">
-                Open Photo Hub <ArrowRight size={16} />
+                Open Media Hub <ArrowRight size={16} />
               </a>
             </motion.div>
+            {photoPool.length > 0 && <RotatingPhotoGrid photos={photoPool} />}
           </Container>
         </section>
 
@@ -724,16 +744,14 @@ function HomePage() {
           </Container>
         </section>
 
-        <section id="press-kit" className="section section--dark press">
+        <section id="promoters" className="section section--dark press">
           <Container>
             <div className="press__grid">
               <motion.div {...revealProps(0, prefersReducedMotion)}>
-                <SectionLabel>Press Kit</SectionLabel>
+                <SectionLabel>The Duo</SectionLabel>
                 <h2>For Promoters &amp; Media</h2>
                 <p>
-                  Kava &amp; Pyramids formed in 2024, building on a friendship that started in 2018.
-                  They went professional in 2025, with weekly residencies at Original Sin and Kong Bar
-                  and international shows in Fiji.
+                  Kava &amp; Pyramids formed in 2024 and have played professionally since 2025. 2026 has been their biggest year yet, with their first Australian show at Wonderland in Brisbane, a headline set at Lincoln University's Garden Party and UC's Reori Nights.
                 </p>
                 <p>
                   Known for high energy, open-format sets across Hip-Hop, R&amp;B, Pop, Afrobeats,
@@ -741,9 +759,9 @@ function HomePage() {
                   Bass, and Jersey Club, they read the room and keep it moving.
                 </p>
                 <div className="button-row">
-                  <a className="button button--gold" href="/epk">
-                    View Full EPK
-                  </a>
+                  <button className="button button--gold" onClick={() => scrollTo("Contact")}>
+                    Book Us
+                  </button>
                   <a className="button button--outline" href="mailto:events@kavapyramids.com">
                     Email Us
                   </a>
@@ -843,17 +861,18 @@ function HomePage() {
                 />
                 <div className="form-grid">
                   {[
-                    ["name", "Your Name", "text"],
-                    ["company", "Company / Venue", "text"],
-                    ["event", "Event Type", "text"],
-                    ["email", "Email Address", "email"],
-                  ].map(([name, label, type]) => (
+                    ["name", "Your Name", "text", 120],
+                    ["company", "Company / Venue (optional)", "text", 160],
+                    ["event", "Event Type", "text", 160],
+                    ["email", "Email Address", "email", 254],
+                  ].map(([name, label, type, maxLength]) => (
                     <label key={name}>
                       <span>{label}</span>
                       <input
                         name={name}
                         type={type}
-                        required
+                        maxLength={maxLength}
+                        required={name !== "company"}
                         value={contactForm[name]}
                         onChange={(event) => setContactForm({ ...contactForm, [name]: event.target.value })}
                       />
@@ -866,6 +885,7 @@ function HomePage() {
                     name="message"
                     rows="5"
                     required
+                    maxLength={5000}
                     value={contactForm.message}
                     onChange={(event) => setContactForm({ ...contactForm, message: event.target.value })}
                   />
@@ -895,8 +915,6 @@ function HomePage() {
         <p className="wordmark">KAVA &amp; PYRAMIDS</p>
         <p>Christchurch, New Zealand · events@kavapyramids.com</p>
         <div className="footer__links">
-          <a href="/media-hub">Photo Hub</a>
-          <a href="/epk">Press Kit</a>
           <a href={LINKTREE_URL} target="_blank" rel="noreferrer">Linktree</a>
           <a href="/privacy-policy">Privacy Policy</a>
           {SOCIAL_LINKS.map((s) => (

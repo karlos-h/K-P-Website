@@ -1,10 +1,9 @@
 // src/App.jsx
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 import AdminDashboard from './pages/AdminDashboard'
 import MediaHubPage from './pages/MediaHubPage'
-import EpkPage from './pages/EpkPage'
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import { isSupabaseConfigured } from './lib/supabase'
@@ -39,7 +38,6 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/media-hub" element={<MediaHubPage />} />
-        <Route path="/epk" element={<EpkPage />} />
         <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
         <Route
           path="/admin"
@@ -49,6 +47,7 @@ export default function App() {
             </ProtectedRoute>
           }
         />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

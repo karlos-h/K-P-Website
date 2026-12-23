@@ -101,7 +101,7 @@ export default function AdminDashboard() {
           {/* The email is the only item here that identifies nothing actionable,
               so it is the one that goes when the bar runs out of width. */}
           {!isMobile && <span style={s.userEmail}>{user?.email}</span>}
-          <a href="/" style={{ ...s.siteLink, ...(isMobile ? s.siteLinkMobile : {}) }}>← View Site</a>
+          <a href="/" target="_blank" rel="noopener noreferrer" style={{ ...s.siteLink, ...(isMobile ? s.siteLinkMobile : {}) }}>← View Site</a>
           <button onClick={handleLogout} style={{ ...s.logoutBtn, ...(isMobile ? s.touchTarget : {}) }}>Log Out</button>
         </div>
       </div>

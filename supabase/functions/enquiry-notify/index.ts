@@ -44,7 +44,7 @@ ${record.message ?? "—"}`;
     method: "POST",
     headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      from: "Kava & Pyramids <notifications@kavapyramids.com>",
+      from: "Kava & Pyramids <events@kavapyramids.com>",
       to: ["events@kavapyramids.com"],
       reply_to: record.email,
       subject: `New booking enquiry from ${record.name ?? "unknown"}`,

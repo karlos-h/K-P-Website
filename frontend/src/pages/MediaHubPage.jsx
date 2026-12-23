@@ -68,7 +68,7 @@ function EmailGate({ onUnlock }) {
     <div className="email-gate">
       <div className="email-gate__card">
         <span className="email-gate__icon"><Image size={32} /></span>
-        <h2>Event Photo Hub</h2>
+        <h2>Media Hub</h2>
         <p>Browse and download photos from Kava &amp; Pyramids events. 
           Enter your email to unlock the gallery, no password needed.</p>
         <form onSubmit={handleSubmit}>
@@ -166,7 +166,6 @@ export default function MediaHubPage() {
         <p className="wordmark">KAVA &amp; PYRAMIDS</p>
         <p>Christchurch, New Zealand · events@kavapyramids.com</p>
         <div className="footer__links">
-          <a href="/epk">Press Kit</a>
           <a href="/privacy-policy">Privacy Policy</a>
         </div>
         <small>© {new Date().getFullYear()} Kava &amp; Pyramids. All rights reserved.</small>

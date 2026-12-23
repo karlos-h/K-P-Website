@@ -15,10 +15,6 @@ const ROUTE_META = {
     title: "Event Photos | Kava & Pyramids",
     description: "Browse photos from Kava & Pyramids club nights, festivals and parties in New Zealand and overseas.",
   },
-  epk: {
-    title: "Kava & Pyramids Press Kit (EPK) | Hip Hop & R&B DJs",
-    description: "Kava & Pyramids electronic press kit for promoters and media: bio, genres, gig history and booking contact for the Christchurch hip hop, R&B & global sounds DJ duo.",
-  },
   "privacy-policy": {
     title: "Privacy Policy | Kava & Pyramids",
     description: "How Kava & Pyramids collects, uses and protects your personal information.",

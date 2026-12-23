@@ -42,7 +42,7 @@ export function looksLikeHeic(file) {
 // re-encoded again below, so pinning it high avoids compounding two lossy
 // passes if a caller ever asks for an aggressive final quality.
 async function heicToJpeg(file) {
-  const { heicTo, isHeic } = await import("heic-to");
+  const { heicTo, isHeic } = await import("heic-to/csp"); // CSP-safe build: no eval
   // Content-based check: catches a .heic extension on a file that is really
   // a JPEG, which would otherwise fail conversion for no reason.
   let confirmed = false;
