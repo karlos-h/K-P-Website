@@ -133,7 +133,8 @@ function Lightbox({ photos, startIndex, onClose, reportable = false }) {
     // queue, so what this person wanted has already happened. Same 42501
     // handling CrowdPovModal does for the submission cap.
     if (error && error.code !== "42501") {
-      setReportError(`Couldn't send that report: ${error.message}`);
+      console.error("crowd photo report failed:", error);
+      setReportError("Couldn't send that report. Please try again later.");
       setSubmitting(false);
       return;
     }

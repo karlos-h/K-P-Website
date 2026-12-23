@@ -48,8 +48,10 @@ export default function CrowdPovModal({ onClose }) {
       .order("sort_date", { ascending: false, nullsFirst: false })
       .then(({ data, error: fetchError }) => {
         if (cancelled) return;
-        if (fetchError) setError(fetchError.message);
-        else setEvents(data ?? []);
+        if (fetchError) {
+          console.error("crowd pov events fetch failed:", fetchError);
+          setError("Couldn't load the event list. Please try again later.");
+        } else setEvents(data ?? []);
         setEventsLoading(false);
       });
     return () => { cancelled = true; };
@@ -134,7 +136,8 @@ export default function CrowdPovModal({ onClose }) {
       .from(PENDING_BUCKET)
       .upload(storagePath, blob, { contentType: "image/jpeg" });
     if (uploadError) {
-      setError(`Upload failed: ${uploadError.message}`);
+      console.error("crowd pov upload failed:", uploadError);
+      setError("Upload failed. Please try again later.");
       setStage("idle");
       return;
     }
@@ -153,10 +156,11 @@ export default function CrowdPovModal({ onClose }) {
       // so exceeding it surfaces as a bare RLS violation rather than
       // anything a visitor could make sense of.
       if (insertError.code === "42501") setCapReached(true);
+      else console.error("crowd pov submission failed:", insertError);
       setError(
         insertError.code === "42501"
           ? CAP_MESSAGE
-          : `Submission failed: ${insertError.message}`
+          : "Submission failed. Please try again later."
       );
       setStage("idle");
       return;

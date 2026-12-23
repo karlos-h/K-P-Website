@@ -28,7 +28,8 @@ function displayName(contact) {
 }
 
 function toCsv(rows) {
-  const escape = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  // A leading = + - @ tab or CR would run as a formula in Excel/Sheets.
+  const escape = (v) => `"${String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""')}"`;
   const header = "first_name,last_name,email";
   const lines = rows.map(r => [r.first_name, r.last_name, r.email].map(escape).join(","));
   return [header, ...lines].join("\n");
