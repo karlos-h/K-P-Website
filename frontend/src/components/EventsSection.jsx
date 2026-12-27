@@ -48,7 +48,7 @@ function ShowRow({ event }) {
   );
 }
 
-export default function EventsSection({ events, galleries, loading }) {
+export default function EventsSection({ events, galleries, loading, failed }) {
   const [showAll, setShowAll] = useState(false);
   const { next, upcoming, past } = useMemo(() => splitEvents(events), [events]);
   const poster = useMemo(() => (next ? pickPoster(next, past, galleries) : null), [next, past, galleries]);
@@ -58,7 +58,11 @@ export default function EventsSection({ events, galleries, loading }) {
       <div className="container">
         {next && <NextShow event={next} poster={poster} />}
         {!next && !loading && (
-          <p className="events__empty">No upcoming shows listed right now. Check back soon, or book us for yours.</p>
+          <p className="events__empty">
+            {failed
+              ? "Our shows aren't loading right now. Refresh the page to try again."
+              : "No upcoming shows listed right now. Check back soon, or book us for yours."}
+          </p>
         )}
 
         {upcoming.length > 0 && (

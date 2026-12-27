@@ -174,6 +174,7 @@ function HomePage() {
 
   // Supabase data
   const [events, setEvents] = useState([]);
+  const [eventsFailed, setEventsFailed] = useState(false);
   const [stats, setStats] = useState([]);
   const [trustedVenues, setTrustedVenues] = useState([]);
   const [dataLoading, setDataLoading] = useState(true);
@@ -195,6 +196,10 @@ function HomePage() {
         supabase.from("trusted_venues").select("*").order("sort_order"),
       ]);
 
+      if (eventsRes.error) {
+        console.error("Events failed to load:", eventsRes.error);
+        setEventsFailed(true);
+      }
       if (eventsRes.data) setEvents(eventsRes.data);
       if (statsRes.data) setStats(statsRes.data);
       if (venuesRes.data) setTrustedVenues(venuesRes.data);
@@ -330,10 +335,10 @@ function HomePage() {
             playsInline
             preload="metadata"
             poster="/media/images/hero-poster.jpg"
-            onError={() => setHeroVideoFailed(true)}
           >
             <source src="/media/hero-phone.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
-            <source src="/media/hero-desktop.mp4" type="video/mp4" />
+            {/* onError sits on the last source only: a skipped media query on the first also fires "error" */}
+            <source src="/media/hero-desktop.mp4" type="video/mp4" onError={() => setHeroVideoFailed(true)} />
           </video>
         )}
         <div className="hero__overlay" />
@@ -409,7 +414,7 @@ function HomePage() {
           </Container>
         </motion.section>
 
-        <EventsSection events={events} galleries={galleries} loading={dataLoading} />
+        <EventsSection events={events} galleries={galleries} loading={dataLoading} failed={eventsFailed} />
 
         <section className="stats section--dark" ref={statsRef}>
           <Container>

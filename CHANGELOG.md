@@ -5,6 +5,28 @@ Format: newest version first.
 
 ---
 
+## v5.36.0 — New look, new header video and one events section
+
+### Added
+- **Header video** cut from our Addicted to Bass set, with a separate upright version for phones and a still image for visitors who turn motion off
+- **TikTok row** shows our six most viewed videos
+- Unit tests for the events and TikTok sorting (`node --test src/lib/` from `frontend/`)
+
+### Changed
+- **Colours** are now blue, white and purple across the whole site, admin pages included. Gold is gone
+- **Next Up and Events** are one section: a poster banner for the next show, then other upcoming shows and recent ones
+
+### Removed
+- **Heritage section** on the home page
+- SociableKit's widget script. The TikTok row reads the feed data directly, so the security policy no longer allows that host
+
+### Fixed
+- Watch hides older videos that are now private or deleted
+- Reel previews in the Instagram row play again; the security policy was blocking them
+- A failed events request no longer reads as "no upcoming shows"
+
+---
+
 ## v5.35.1 — Fiji dates corrected
 
 ### Fixed
