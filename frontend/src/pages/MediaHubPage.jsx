@@ -67,7 +67,7 @@ function EmailGate({ onUnlock }) {
   return (
     <div className="email-gate">
       <div className="email-gate__card">
-        <span className="email-gate__icon"><Image size={32} /></span>
+        <span className="email-gate__icon accent-purple"><Image size={32} /></span>
         <h2>Media Hub</h2>
         <p>Browse and download photos from Kava &amp; Pyramids events. 
           Enter your email to unlock the gallery, no password needed.</p>
@@ -92,7 +92,7 @@ function EmailGate({ onUnlock }) {
               onChange={(e) => { setEmail(e.target.value); setError(""); }}
               required
             />
-            <button className="button button--gold email-gate__submit" type="submit" disabled={loading}>
+            <button className="button button--primary email-gate__submit" type="submit" disabled={loading}>
               {loading ? "Unlocking…" : "Unlock Gallery"}
             </button>
           </div>
@@ -126,7 +126,7 @@ export default function MediaHubPage() {
         <div className="nav__links">
           <a href="/" style={{ color: "var(--muted)", fontSize: "0.85rem" }}>← Back to Site</a>
           <button type="button" onClick={() => setCrowdPovOpen(true)}>Crowd POV</button>
-          <a className="button button--gold nav__book" href="/#contact">Book Us</a>
+          <a className="button button--primary nav__book" href="/#contact">Book Us</a>
         </div>
       </nav>
 
@@ -139,7 +139,7 @@ export default function MediaHubPage() {
           <section className="section">
             <div className="container">
               <div className="section-heading section-heading--left">
-                <p className="section-label">Media Hub</p>
+                <p className="section-label accent-purple">Media Hub</p>
                 <h2>Event Photo Gallery</h2>
                 <p>Browse and download photos from our events. Click any photo to view fullscreen.</p>
               </div>

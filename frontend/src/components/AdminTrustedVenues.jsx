@@ -23,10 +23,10 @@ function VenueRow({ venue, isEditing, isDeleting, onEdit, onDeleteClick, onCance
       <tr
         style={{
           ...t.tr,
-          background: isEditing ? "rgba(201,168,76,0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent",
+          background: isEditing ? "rgba(var(--accent-rgb),0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent",
         }}
         onMouseEnter={e => { if (!isEditing && !isDeleting) e.currentTarget.style.background = "#111"; }}
-        onMouseLeave={e => { e.currentTarget.style.background = isEditing ? "rgba(201,168,76,0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent"; }}
+        onMouseLeave={e => { e.currentTarget.style.background = isEditing ? "rgba(var(--accent-rgb),0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent"; }}
       >
         <td style={{ ...t.td, color: "#f0ece3", fontWeight: 500 }}>{venue.name}</td>
         <td style={t.td}>{venue.type || "—"}</td>
@@ -58,7 +58,7 @@ function VenueRow({ venue, isEditing, isDeleting, onEdit, onDeleteClick, onCance
       {/* Inline edit form */}
       {isEditing && (
         <tr>
-          <td colSpan={7} style={{ padding: 0, borderBottom: "2px solid rgba(201,168,76,0.25)" }}>
+          <td colSpan={7} style={{ padding: 0, borderBottom: "2px solid rgba(var(--accent-rgb),0.25)" }}>
             <VenueForm initial={venue} onSave={onSave} onCancel={onCancelEdit} saving={saving} />
           </td>
         </tr>
@@ -365,15 +365,15 @@ export default function AdminTrustedVenues({ venues, setVenues }) {
 // ── Styles ────────────────────────────────────────────────────────────────────
 
 const t = {
-  addBtn: { background: "#C9A84C", border: "none", color: "#090909", padding: "0.55rem 1.25rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
-  formCard: { background: "#0b0b0b", border: "1px solid #1a1a1a", borderTop: "2px solid rgba(201,168,76,0.25)", padding: "1.5rem" },
+  addBtn: { background: "var(--accent)", border: "none", color: "#090909", padding: "0.55rem 1.25rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  formCard: { background: "#0b0b0b", border: "1px solid #1a1a1a", borderTop: "2px solid rgba(var(--accent-rgb),0.25)", padding: "1.5rem" },
   formTitle: { fontSize: 18, fontWeight: 500, color: "#f0ece3", marginBottom: "1.25rem", marginTop: 0 },
   formGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "1rem", marginBottom: "1.25rem" },
   label: { display: "grid", gap: "0.35rem" },
   labelText: { fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", color: "#555" },
   input: { background: "#111", border: "1px solid #222", color: "#f0ece3", padding: "0.55rem 0.75rem", fontSize: 14, fontFamily: "inherit", outline: "none" },
   formActions: { display: "flex", gap: "0.75rem", alignItems: "center", marginTop: "0.25rem" },
-  saveBtn: { background: "#C9A84C", border: "none", color: "#090909", padding: "0.6rem 1.5rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  saveBtn: { background: "var(--accent)", border: "none", color: "#090909", padding: "0.6rem 1.5rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
   saveBtnDisabled: { opacity: 0.45, cursor: "not-allowed" },
   cancelBtn: { background: "transparent", border: "1px solid #333", color: "#666", padding: "0.6rem 1.25rem", fontSize: 13, cursor: "pointer", fontFamily: "inherit" },
   cancelInlineBtn: { background: "transparent", border: "1px solid #2a2a2a", color: "#555", padding: "0.25rem 0.7rem", fontSize: 12, cursor: "pointer", fontFamily: "inherit" },
@@ -384,7 +384,7 @@ const t = {
   th: { textAlign: "left", padding: "0.75rem 1rem", color: "#444", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", borderBottom: "1px solid #1a1a1a", whiteSpace: "nowrap" },
   tr: { borderBottom: "1px solid #111", transition: "background 0.15s" },
   td: { padding: "0.85rem 1rem", color: "#888", verticalAlign: "middle", maxWidth: "260px", overflow: "hidden", textOverflow: "ellipsis" },
-  link: { color: "#C9A84C", textDecoration: "none" },
+  link: { color: "var(--accent)", textDecoration: "none" },
   actionBtn: { background: "transparent", border: "1px solid #222", color: "#666", padding: "0.3rem 0.75rem", fontSize: 12, cursor: "pointer", fontFamily: "inherit", marginRight: "0.4rem" },
   deleteBtn: { borderColor: "#3a1a1a", color: "#7a3a3a" },
 

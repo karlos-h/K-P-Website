@@ -55,10 +55,10 @@ function ContactRow({ contact, isEditing, isDeleting, onEdit, onDeleteClick, onC
       <tr
         style={{
           ...t.tr,
-          background: isEditing ? "rgba(201,168,76,0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent",
+          background: isEditing ? "rgba(var(--accent-rgb),0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent",
         }}
         onMouseEnter={e => { if (!isEditing && !isDeleting) e.currentTarget.style.background = "#111"; }}
-        onMouseLeave={e => { e.currentTarget.style.background = isEditing ? "rgba(201,168,76,0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent"; }}
+        onMouseLeave={e => { e.currentTarget.style.background = isEditing ? "rgba(var(--accent-rgb),0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : "transparent"; }}
       >
         {/* Order ID column — not currently useful, commented out for now. May revisit later.
         <td style={t.td}>{contact.order_id || "—"}</td>
@@ -91,7 +91,7 @@ function ContactRow({ contact, isEditing, isDeleting, onEdit, onDeleteClick, onC
       {/* Inline edit form */}
       {isEditing && (
         <tr>
-          <td colSpan={7} style={{ padding: 0, borderBottom: "2px solid rgba(201,168,76,0.25)" }}>
+          <td colSpan={7} style={{ padding: 0, borderBottom: "2px solid rgba(var(--accent-rgb),0.25)" }}>
             <ContactForm initial={contact} onSave={onSave} onCancel={onCancelEdit} saving={saving} />
           </td>
         </tr>
@@ -140,7 +140,7 @@ function ContactCard({ contact, isEditing, isDeleting, onEdit, onDeleteClick, on
     <div
       style={{
         ...t.card,
-        background: isEditing ? "rgba(201,168,76,0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : t.card.background,
+        background: isEditing ? "rgba(var(--accent-rgb),0.06)" : isDeleting ? "rgba(224,92,92,0.05)" : t.card.background,
       }}
     >
       <CardField label="Name">
@@ -249,7 +249,7 @@ function ContactForm({ initial, onSave, onCancel, saving }) {
             type="checkbox"
             checked={!!form.subscribed}
             onChange={e => set("subscribed", e.target.checked)}
-            style={{ accentColor: "#C9A84C", width: "1rem", height: "1rem" }}
+            style={{ accentColor: "var(--accent)", width: "1rem", height: "1rem" }}
           />
           <span style={t.labelText}>Subscribed</span>
         </label>
@@ -414,7 +414,7 @@ export default function AdminMailingList({ contacts, setContacts }) {
             type="checkbox"
             checked={subscribedOnly}
             onChange={e => setSubscribedOnly(e.target.checked)}
-            style={{ accentColor: "#C9A84C", width: "1rem", height: "1rem" }}
+            style={{ accentColor: "var(--accent)", width: "1rem", height: "1rem" }}
           />
           <span style={{ fontSize: 14, color: "#888" }}>Subscribed only</span>
         </label>
@@ -498,8 +498,8 @@ export default function AdminMailingList({ contacts, setContacts }) {
 
 const t = {
   toolbar: { display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.25rem", flexWrap: "wrap" },
-  addBtn: { background: "#C9A84C", border: "none", color: "#090909", padding: "0.55rem 1.25rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
-  formCard: { background: "#0b0b0b", border: "1px solid #1a1a1a", borderTop: "2px solid rgba(201,168,76,0.25)", padding: "1.5rem", marginBottom: "1.5rem" },
+  addBtn: { background: "var(--accent)", border: "none", color: "#090909", padding: "0.55rem 1.25rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  formCard: { background: "#0b0b0b", border: "1px solid #1a1a1a", borderTop: "2px solid rgba(var(--accent-rgb),0.25)", padding: "1.5rem", marginBottom: "1.5rem" },
   formTitle: { fontSize: 18, fontWeight: 500, color: "#f0ece3", marginBottom: "1.25rem", marginTop: 0 },
   formGrid: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: "1rem", marginBottom: "1.25rem" },
   label: { display: "grid", gap: "0.35rem" },
@@ -507,19 +507,19 @@ const t = {
   input: { background: "#111", border: "1px solid #222", color: "#f0ece3", padding: "0.55rem 0.75rem", fontSize: 14, fontFamily: "inherit", outline: "none" },
   textarea: { background: "#111", border: "1px solid #222", color: "#f0ece3", padding: "0.55rem 0.75rem", fontSize: 14, fontFamily: "inherit", outline: "none", resize: "vertical" },
   formActions: { display: "flex", gap: "0.75rem", alignItems: "center", marginTop: "0.25rem" },
-  saveBtn: { background: "#C9A84C", border: "none", color: "#090909", padding: "0.6rem 1.5rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  saveBtn: { background: "var(--accent)", border: "none", color: "#090909", padding: "0.6rem 1.5rem", fontSize: 13, fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
   saveBtnDisabled: { opacity: 0.45, cursor: "not-allowed" },
   cancelBtn: { background: "transparent", border: "1px solid #333", color: "#666", padding: "0.6rem 1.25rem", fontSize: 13, cursor: "pointer", fontFamily: "inherit" },
   cancelInlineBtn: { background: "transparent", border: "1px solid #2a2a2a", color: "#555", padding: "0.25rem 0.7rem", fontSize: 12, cursor: "pointer", fontFamily: "inherit" },
   errorBanner: { background: "rgba(224,92,92,0.1)", border: "1px solid rgba(224,92,92,0.3)", color: "#e07070", padding: "0.65rem 1rem", fontSize: 13, marginBottom: "1rem" },
-  summaryBanner: { background: "rgba(201,168,76,0.08)", border: "1px solid rgba(201,168,76,0.25)", color: "#C9A84C", padding: "0.65rem 1rem", fontSize: 13, marginBottom: "1rem" },
+  summaryBanner: { background: "rgba(var(--accent-rgb),0.08)", border: "1px solid rgba(var(--accent-rgb),0.25)", color: "var(--accent)", padding: "0.65rem 1rem", fontSize: 13, marginBottom: "1rem" },
   tableCard: { background: "#0d0d0d", border: "1px solid #1a1a1a" },
   tableWrap: { overflowX: "auto" },
   table: { width: "100%", borderCollapse: "collapse", fontSize: 14 },
   th: { textAlign: "left", padding: "0.75rem 1rem", color: "#444", fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", borderBottom: "1px solid #1a1a1a", whiteSpace: "nowrap" },
   tr: { borderBottom: "1px solid #111", transition: "background 0.15s" },
   td: { padding: "0.85rem 1rem", color: "#888", verticalAlign: "middle" },
-  emailLink: { color: "#C9A84C", textDecoration: "none" },
+  emailLink: { color: "var(--accent)", textDecoration: "none" },
   actionBtn: { background: "transparent", border: "1px solid #222", color: "#666", padding: "0.3rem 0.75rem", fontSize: 12, cursor: "pointer", fontFamily: "inherit", marginRight: "0.4rem" },
   deleteBtn: { borderColor: "#3a1a1a", color: "#7a3a3a" },
 

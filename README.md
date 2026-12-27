@@ -71,7 +71,7 @@ The app connects to its hosted backend by default, so you don't need a setup fil
 
 ## Testing
 
-GitHub Actions runs ESLint and a production build on every push and pull request. There are no unit tests yet.
+GitHub Actions runs ESLint and a production build on every push and pull request. A few unit tests cover the events and TikTok sorting; run them from `frontend/` with `node --test src/lib/`.
 
 ## Release history
 

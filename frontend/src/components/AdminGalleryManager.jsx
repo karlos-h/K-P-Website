@@ -28,7 +28,7 @@ function storagePath(url) {
 function PhotoTile({ photo, onSetCover, onDelete, deleting }) {
   const isMobile = useIsMobile();
   return (
-    <div style={{ ...g.tile, borderColor: photo.is_cover ? "#C9A84C" : "#1a1a1a" }}>
+    <div style={{ ...g.tile, borderColor: photo.is_cover ? "var(--accent)" : "#1a1a1a" }}>
       <img
         src={photo.thumb_url ?? photo.photo_url}
         alt={photo.event_name}
@@ -328,15 +328,15 @@ export default function AdminGalleryManager({ events }) {
 
 const g = {
   touchTarget: { minHeight: "44px" },
-  backBtn: { background: "transparent", border: "none", color: "#C9A84C", fontSize: "0.78rem", cursor: "pointer", padding: "0 0 1.5rem", fontFamily: "inherit" },
+  backBtn: { background: "transparent", border: "none", color: "var(--accent)", fontSize: "0.78rem", cursor: "pointer", padding: "0 0 1.5rem", fontFamily: "inherit" },
   // base padding is bottom-only spacing before the header; mobile needs real padding on all sides to reach a ~44px tap target
   backBtnMobile: { padding: "0.85rem 0.75rem 1.5rem 0", minHeight: "44px" },
   detailHeader: { marginBottom: "1.5rem" },
-  detailLabel: { fontSize: "0.62rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "#C9A84C", margin: "0 0 0.25rem" },
+  detailLabel: { fontSize: "0.62rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--accent)", margin: "0 0 0.25rem" },
   detailTitle: { fontFamily: "'Playfair Display', serif", fontSize: "1.6rem", margin: "0 0 0.25rem", color: "#f0ece3" },
   detailCount: { color: "#555", fontSize: "0.78rem", margin: 0 },
   externalLinkRow: { color: "#666", fontSize: "0.78rem", margin: "0.5rem 0 0" },
-  externalLink: { color: "#C9A84C", wordBreak: "break-all" },
+  externalLink: { color: "var(--accent)", wordBreak: "break-all" },
   relinkRow: { display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap", marginBottom: "1.25rem", padding: "0.85rem 1rem", background: "#0d0d0d", border: "1px solid #1a1a1a" },
   // stack instead of relying on wrap: on narrow screens the select+button can overflow before wrap kicks in cleanly
   relinkRowMobile: { flexDirection: "column", alignItems: "stretch" },
@@ -347,7 +347,7 @@ const g = {
   // width is its longest option, and event titles are long enough to push the
   // whole column past the card edge. Explicit width keeps it inside.
   relinkSelectMobile: { fontSize: "1rem", minWidth: 0, width: "100%" },
-  relinkBtn: { background: "#C9A84C", border: "none", color: "#090909", padding: "0.5rem 1.1rem", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  relinkBtn: { background: "var(--accent)", border: "none", color: "#090909", padding: "0.5rem 1.1rem", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
   relinkBtnDisabled: { opacity: 0.4, cursor: "not-allowed" },
   errorBanner: { background: "rgba(224,92,92,0.1)", border: "1px solid rgba(224,92,92,0.3)", color: "#e07070", padding: "0.65rem 1rem", fontSize: "0.78rem", marginBottom: "1rem" },
   confirmBox: { background: "#0d0d0d", border: "1px solid rgba(224,92,92,0.3)", padding: "1.25rem 1.5rem", marginBottom: "1.25rem" },
@@ -364,7 +364,7 @@ const g = {
   // fontSize bumped at all widths (not just mobile): 0.62rem/~9.9px was close to unreadable everywhere
   tileBtn: { flex: 1, background: "transparent", border: "1px solid #222", color: "#555", fontSize: "0.75rem", padding: "0.3rem 0.25rem", cursor: "pointer", fontFamily: "inherit" },
   tileBtnMobile: { padding: "0.5rem 0.4rem" },
-  tileBtnActive: { borderColor: "#C9A84C", color: "#C9A84C" },
+  tileBtnActive: { borderColor: "var(--accent)", color: "var(--accent)" },
   tileBtnDelete: { borderColor: "#3a1a1a", color: "#7a3a3a", flex: "none", padding: "0.3rem 0.6rem" },
   galleryList: { display: "grid", gap: "0.5rem" },
   galleryRow: { display: "flex", alignItems: "center", gap: "1rem", padding: "0.75rem 1rem", background: "#0d0d0d", border: "1px solid #1a1a1a", cursor: "pointer", textAlign: "left", fontFamily: "inherit", transition: "background 0.15s", width: "100%" },

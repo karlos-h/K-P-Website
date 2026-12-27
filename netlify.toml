@@ -52,7 +52,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://w.behold.so https://widgets.sociablekit.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://behold.pictures; connect-src 'self' https://nmgcvbqampivxxrzfstz.supabase.co https://www.googleapis.com https://feeds.behold.so https://widgets.sociablekit.com https://data.accentapi.com; frame-src https://www.youtube-nocookie.com https://w.soundcloud.com https://www.tiktok.com; worker-src 'self' blob:; manifest-src 'self'"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://w.behold.so; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https://behold.pictures https://*.cdninstagram.com; connect-src 'self' https://nmgcvbqampivxxrzfstz.supabase.co https://www.googleapis.com https://feeds.behold.so https://data.accentapi.com; frame-src https://www.youtube-nocookie.com https://w.soundcloud.com https://www.tiktok.com; worker-src 'self' blob:; manifest-src 'self'"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

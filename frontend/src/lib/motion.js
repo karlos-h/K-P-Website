@@ -20,7 +20,7 @@ export function revealProps(delay = 0, reduceMotion = false) {
 }
 
 // Slightly heavier scale+fade used for section-to-section transitions
-// at a few key cinematic beats (hero -> movement, about -> heritage,
+// at a few key cinematic beats (hero -> movement,
 // press -> gig history) rather than every section.
 export function sceneProps(delay = 0, reduceMotion = false) {
   return {

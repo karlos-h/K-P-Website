@@ -53,7 +53,7 @@ export default function ProtectedRoute({ children }) {
             You are signed in, but this account is not on the admin allowlist.
             If you believe this is a mistake, contact the site owner.
           </p>
-          <a href="/" style={{ color: '#C9A84C', fontSize: '0.85rem' }}>← Back to website</a>
+          <a href="/" style={{ color: 'var(--accent)', fontSize: '0.85rem' }}>← Back to website</a>
         </div>
       </div>
     )

@@ -38,7 +38,7 @@ function FileRow({ file, progress, error, isCover, onSetCover, publicUrl, compre
   const isMobile = useIsMobile();
   const thumb = publicUrl ?? URL.createObjectURL(file);
   return (
-    <div style={{ ...rs.fileRow, borderColor: isCover ? "#c9a84c" : "#1e1e1e" }}>
+    <div style={{ ...rs.fileRow, borderColor: isCover ? "var(--accent)" : "#1e1e1e" }}>
       <img src={thumb} alt={file.name} style={rs.thumb} />
       <div style={rs.fileInfo}>
         <span style={rs.fileName}>{file.name}</span>
@@ -332,7 +332,7 @@ const rs = {
   heading: { fontSize: "1rem", fontWeight: 500, marginBottom: "1.5rem", color: "#f0ece3" },
   toggleRow: { display: "flex", gap: "0.5rem", marginBottom: "1rem" },
   toggleBtn: { background: "transparent", border: "1px solid #222", color: "#555", padding: "0.35rem 0.85rem", fontSize: "0.7rem", cursor: "pointer", fontFamily: "inherit" },
-  toggleBtnActive: { borderColor: "#C9A84C", color: "#C9A84C" },
+  toggleBtnActive: { borderColor: "var(--accent)", color: "var(--accent)" },
   select: { width: "100%", background: "#111", border: "1px solid #222", color: "#f0ece3", padding: "0.6rem 0.75rem", fontSize: "0.82rem", fontFamily: "inherit", marginBottom: "0.75rem" },
   // 1rem is the floor below which iOS Safari auto-zooms on input focus.
   selectMobile: { fontSize: "1rem" },
@@ -343,7 +343,7 @@ const rs = {
   newEventGrid: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" },
   newEventGridMobile: { gridTemplateColumns: "1fr" },
   slugPreview: { fontSize: "0.7rem", color: "#444", margin: "0.5rem 0 1rem" },
-  code: { color: "#C9A84C", background: "#111", padding: "0.1rem 0.35rem", borderRadius: "2px" },
+  code: { color: "var(--accent)", background: "#111", padding: "0.1rem 0.35rem", borderRadius: "2px" },
   dropZone: { border: "1px dashed #2a2a2a", padding: "2rem", textAlign: "center", cursor: "pointer", marginBottom: "1rem", transition: "border-color 0.2s" },
   dropIcon: { display: "block", fontSize: "2rem", marginBottom: "0.5rem" },
   dropText: { display: "block", color: "#aaa", fontSize: "0.85rem" },
@@ -355,17 +355,17 @@ const rs = {
   fileInfo: { flex: 1, minWidth: 0 },
   fileName: { display: "block", fontSize: "0.78rem", color: "#aaa", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
   progressBar: { height: "3px", background: "#222", marginTop: "0.35rem", borderRadius: "2px" },
-  progressFill: { height: "100%", background: "#C9A84C", borderRadius: "2px", transition: "width 0.2s" },
+  progressFill: { height: "100%", background: "var(--accent)", borderRadius: "2px", transition: "width 0.2s" },
   doneText: { color: "#5ec97a", fontSize: "0.72rem" },
-  compressingText: { color: "#C9A84C", fontSize: "0.72rem" },
+  compressingText: { color: "var(--accent)", fontSize: "0.72rem" },
   errorText: { color: "#e05c5c", fontSize: "0.72rem" },
   coverBtn: { background: "transparent", border: "1px solid #2a2a2a", color: "#555", padding: "0.3rem 0.6rem", fontSize: "0.68rem", cursor: "pointer", fontFamily: "inherit", whiteSpace: "nowrap", flexShrink: 0 },
-  coverBtnActive: { borderColor: "#C9A84C", color: "#C9A84C" },
+  coverBtnActive: { borderColor: "var(--accent)", color: "var(--accent)" },
   // Sits right next to the thumbnail — easy to mis-tap at the base size, so
   // bump to the 44px touch-target floor on mobile.
   coverBtnMobile: { ...touchTarget, padding: "0.3rem 0.9rem", display: "flex", alignItems: "center", justifyContent: "center" },
   actions: { display: "flex", alignItems: "center", gap: "1rem" },
-  uploadBtn: { background: "#C9A84C", border: "none", color: "#090909", padding: "0.7rem 1.75rem", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  uploadBtn: { background: "var(--accent)", border: "none", color: "#090909", padding: "0.7rem 1.75rem", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
   uploadBtnDisabled: { opacity: 0.45, cursor: "not-allowed" },
   // The single most important action on the screen — give it a real touch target.
   uploadBtnMobile: { ...touchTarget, display: "flex", alignItems: "center", justifyContent: "center" },

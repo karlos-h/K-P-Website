@@ -105,7 +105,7 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="button button--gold form-submit"
+            className="button button--primary form-submit"
             disabled={loading}
           >
             {loading ? 'Signing in…' : 'Sign In'}
