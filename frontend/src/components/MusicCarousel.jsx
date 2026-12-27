@@ -24,7 +24,7 @@ export function toSoundCloudEmbedSrc(trackUrl) {
 
   const params = new URLSearchParams({
     url: trackUrl,
-    color: "#c9a84c", // site gold, matches --gold in global.css
+    color: "#7c3aed", // site purple, matches --purple-deep in global.css
     auto_play: "false",
     hide_related: "true",
     show_comments: "false",

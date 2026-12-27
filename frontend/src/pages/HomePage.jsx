@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowRight,
-  CalendarDays,
   Disc3,
   Globe2,
   Instagram,
@@ -19,6 +18,7 @@ import {
   Youtube,
   Zap,
 } from "lucide-react";
+import EventsSection from "../components/EventsSection";
 import RotatingPhotoGrid from "../components/RotatingPhotoGrid";
 import { useEventGalleries } from "../hooks/useEventGalleries";
 import WatchCarousel from "../components/WatchCarousel";
@@ -36,6 +36,12 @@ import {
 } from "../data/siteData";
 import { supabase } from "../lib/supabase";
 import { revealProps, sceneProps } from "../lib/motion";
+
+// Accent colours for repeating cards (classes in global.css).
+const CARD_ACCENTS = ["accent-purple", "accent-blue"];
+const STAT_ACCENTS = ["accent-blue", "accent-white", "accent-purple", "accent-white"];
+const GIG_ACCENTS = ["accent-blue", "accent-purple", "accent-white"];
+const cycleAccent = (index, accents) => accents[index % accents.length];
 
 const NAV_LINKS = ["Home", "Events", "About", "Watch", "Listen", "Gallery"];
 
@@ -116,10 +122,10 @@ const STAT_ICONS = {
   Festivals: <Tent className="stat-icon__tent" strokeWidth={1.5} />,
 };
 
-function StatCard({ stat, active }) {
+function StatCard({ stat, active, accent }) {
   const count = useCountUp(stat.value, 1800, active);
   return (
-    <div className={`stat-card${active ? " stat-card--active" : ""}`}>
+    <div className={`stat-card ${accent}${active ? " stat-card--active" : ""}`}>
       <span className="stat-card__glow" aria-hidden="true" />
       <div className="stat-card__icon" aria-hidden="true">{STAT_ICONS[stat.label] ?? <Star strokeWidth={1.5} />}</div>
       <strong>{count.toLocaleString()}{stat.suffix}</strong>
@@ -142,29 +148,11 @@ function SocialIcon({ name }) {
 // Picks the earliest upcoming event to feature in the "Next Up" block.
 // Prefers sort_date (a real DATE column) when present; falls back to
 // parsing the free-text `date` field. Unparseable dates sort last.
-function pickNextEvent(events) {
-  const upcoming = events.filter((event) => event.status === "upcoming");
-  return upcoming
-    .slice()
-    .sort((a, b) => {
-      const timeA = a.sort_date
-        ? new Date(a.sort_date).getTime()
-        : new Date(a.date).getTime();
-      const timeB = b.sort_date
-        ? new Date(b.sort_date).getTime()
-        : new Date(b.date).getTime();
-      const safeA = Number.isNaN(timeA) ? Infinity : timeA;
-      const safeB = Number.isNaN(timeB) ? Infinity : timeB;
-      return safeA - safeB;
-    })[0];
-}
-
 function HomePage() {
   const [scrollY, setScrollY] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [statsVisible, setStatsVisible] = useState(false);
   const [activeTimeline, setActiveTimeline] = useState(0);
-  const [eventTab, setEventTab] = useState(null);
   const [heroVideoFailed, setHeroVideoFailed] = useState(false);
   const [contactForm, setContactForm] = useState({
     name: "",
@@ -306,22 +294,6 @@ function HomePage() {
     }
   };
 
-  // The visitor's pick, else upcoming when there is one, else past.
-  const activeTab = eventTab ?? (events.some((event) => event.status === "upcoming") ? "upcoming" : "past");
-
-  // Upcoming: soonest date first. Past: most recent first. Undated events sort last either way.
-  const filteredEvents = events
-    .filter((event) => event.status === activeTab)
-    .slice()
-    .sort((a, b) => {
-      const timeA = a.sort_date ? new Date(a.sort_date).getTime() : NaN;
-      const timeB = b.sort_date ? new Date(b.sort_date).getTime() : NaN;
-      const safeA = Number.isNaN(timeA) ? Infinity : timeA;
-      const safeB = Number.isNaN(timeB) ? Infinity : timeB;
-      return activeTab === "upcoming" ? safeA - safeB : safeB - safeA;
-    });
-  const nextEvent = pickNextEvent(events);
-
   return (
     <div className="site-shell">
       <nav className={`nav ${scrollY > 60 ? "nav--scrolled" : ""}`}>
@@ -334,7 +306,7 @@ function HomePage() {
               {link}
             </button>
           ))}
-          <button className="button button--gold nav__book" onClick={() => scrollTo("Contact")}>
+          <button className="button button--primary nav__book" onClick={() => scrollTo("Contact")}>
             Book Us
           </button>
         </div>
@@ -352,15 +324,16 @@ function HomePage() {
         {!heroVideoFailed && (
           <video
             className="hero__video"
-            autoPlay
+            autoPlay={!prefersReducedMotion}
             muted
             loop
             playsInline
             preload="metadata"
-            poster="/media/images/hero-fallback.jpg"
+            poster="/media/images/hero-poster.jpg"
             onError={() => setHeroVideoFailed(true)}
           >
-            <source src="/media/hero-video.mp4" type="video/mp4" />
+            <source src="/media/hero-phone.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
+            <source src="/media/hero-desktop.mp4" type="video/mp4" />
           </video>
         )}
         <div className="hero__overlay" />
@@ -375,14 +348,14 @@ function HomePage() {
         >
           <p className="eyebrow">Hip Hop &amp; R&amp;B DJs · Christchurch, NZ</p>
           <h1>
-            Kava <span>&amp; Pyramids</span>
+            Kava <span><i>&amp;</i> Pyramids</span>
           </h1>
           <p className="hero__tagline">to the World</p>
           <div className="hero__actions">
             <button className="button button--outline" onClick={() => scrollTo("Events")}>
               View Events
             </button>
-            <button className="button button--gold" onClick={() => scrollTo("Contact")}>
+            <button className="button button--primary" onClick={() => scrollTo("Contact")}>
               Book Us
             </button>
           </div>
@@ -436,105 +409,22 @@ function HomePage() {
           </Container>
         </motion.section>
 
-        {nextEvent && (
-          <section className="featured-event section--dark">
-            <Container>
-              <motion.div className="featured-event__content" {...revealProps(0, prefersReducedMotion)}>
-                <div>
-                  <SectionLabel>Next Up</SectionLabel>
-                  <h2>{nextEvent.title}</h2>
-                  <p>{nextEvent.date} · {nextEvent.location}</p>
-                </div>
-                <div className="date-block">
-                  <span><strong>{nextEvent.date}</strong>{nextEvent.type}</span>
-                  <span>
-                    <strong>{nextEvent.location.split(",").pop().trim()}</strong>
-                    {nextEvent.location.split(",")[0].trim()}
-                  </span>
-                </div>
-              </motion.div>
-            </Container>
-          </section>
-        )}
-
-        <section id="events" className="section events">
-          <Container>
-            <SectionHeading
-              label="Events"
-              title="Upcoming & Past Highlights"
-              copy="From home city club nights to international festival stages."
-            />
-            <div className="tabs" role="tablist" aria-label="Event filters">
-              {["upcoming", "past"].map((tab) => (
-                <button
-                  key={tab}
-                  className={activeTab === tab ? "is-active" : ""}
-                  onClick={() => setEventTab(tab)}
-                  role="tab"
-                  aria-selected={activeTab === tab}
-                >
-                  {tab === "upcoming" ? "Upcoming Events" : "Past Highlights"}
-                </button>
-              ))}
-            </div>
-            <div className="events__list events__list--scrollable">
-              {filteredEvents.map((event, index) => (
-                <motion.article
-                  className="event-card"
-                  key={`${event.title}-${event.sort_date || index}`}
-                  {...revealProps(index * 0.04, prefersReducedMotion)}
-                >
-                  <div className="event-card__date">
-                    <CalendarDays size={18} />
-                    <span>{event.date}</span>
-                    {event.performance_time && (
-                      <span className="event-card__time">{event.performance_time}</span>
-                    )}
-                  </div>
-                  <div>
-                    <h3>{event.title}</h3>
-                    <p>{event.location}</p>
-                  </div>
-                  <div className="event-card__actions">
-                    <span className="pill">{event.type}</span>
-                    {event.ticket_url && (
-                      <a
-                        className="button button--gold event-card__tickets"
-                        href={event.ticket_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Buy Tickets
-                      </a>
-                    )}
-                  </div>
-                </motion.article>
-              ))}
-            </div>
-            {!dataLoading && filteredEvents.length === 0 && (
-              <p style={{ color: "var(--muted)", textAlign: "center" }}>
-                {activeTab === "upcoming"
-                  ? "No upcoming shows listed right now. Check back soon, or book us for yours."
-                  : "We couldn't load our past shows. Please refresh the page."}
-              </p>
-            )}
-          </Container>
-        </section>
+        <EventsSection events={events} galleries={galleries} loading={dataLoading} />
 
         <section className="stats section--dark" ref={statsRef}>
           <Container>
             <div className="stats__grid">
               {dataLoading
                 ? null
-                : displayStats.map((stat) => (
-                    <StatCard stat={stat} active={statsVisible} key={stat.label} />
+                : displayStats.map((stat, index) => (
+                    <StatCard stat={stat} active={statsVisible} accent={cycleAccent(index, STAT_ACCENTS)} key={stat.label} />
                 ))
             }
             </div>
           </Container>
         </section>
 
-        <section id="about" className="section about">
+        <section id="about" className="section about accent-purple">
           <Container>
             <div className="about__grid">
               <motion.div {...revealProps(0, prefersReducedMotion)}>
@@ -576,29 +466,6 @@ function HomePage() {
           </Container>
         </section>
 
-        <motion.section className="heritage section section--dark" {...sceneProps(0, prefersReducedMotion)}>
-          <Container>
-            <div className="heritage__grid">
-              <motion.article {...revealProps(0, prefersReducedMotion)}>
-                <SectionLabel>Fijian Heritage</SectionLabel>
-                <h3>Kava</h3>
-                <p>
-                  Ceremony, community, and the spirit of the Pacific. Kava represents warmth,
-                  connection, and bringing people together, exactly what happens on every dancefloor.
-                </p>
-              </motion.article>
-              <motion.article {...revealProps(0.12, prefersReducedMotion)}>
-                <SectionLabel>Egyptian Heritage</SectionLabel>
-                <h3>Pyramids</h3>
-                <p>
-                  Monuments to ambition and craft. The name carries the belief that when something
-                  is built with intention, it endures. That is the energy behind every set.
-                </p>
-              </motion.article>
-            </div>
-          </Container>
-        </motion.section>
-
         <section id="watch" className="section videos">
           <Container>
             <SectionHeading
@@ -623,7 +490,7 @@ function HomePage() {
           </Container>
         </section>
 
-        <section id="listen" className="section section--dark music">
+        <section id="listen" className="section section--dark music accent-purple">
           <Container>
             <SectionHeading
               label="Listen"
@@ -661,7 +528,7 @@ function HomePage() {
                 <h3>Download Event Photos</h3>
                 <p>Browse and download photos from our latest events.</p>
               </div>
-              <a className="button button--gold" href="/media-hub">
+              <a className="button button--primary" href="/media-hub">
                 Open Media Hub <ArrowRight size={16} />
               </a>
             </motion.div>
@@ -678,7 +545,7 @@ function HomePage() {
               align="center"
             />
 
-            <motion.div className="platform-feed" {...revealProps(0, prefersReducedMotion)}>
+            <motion.div className="platform-feed accent-purple" {...revealProps(0, prefersReducedMotion)}>
               <div className="platform-feed__header">
                 <span className="platform-feed__handle">
                   <Instagram size={16} /> @kava_pyramids
@@ -709,14 +576,12 @@ function HomePage() {
                   Follow on TikTok
                 </a>
               </div>
-              <div className="tiktok-feed-frame">
-                <TikTokFeed />
-              </div>
+              <TikTokFeed />
             </motion.div>
           </Container>
         </section>
 
-        <section className="section why-book">
+        <section className="section why-book accent-purple">
           <Container>
             <SectionHeading
               label="For Promoters"
@@ -730,7 +595,7 @@ function HomePage() {
                 const Icon = icons[index];
                 return (
                   <motion.article
-                    className="feature-card"
+                    className={`feature-card ${cycleAccent(index, CARD_ACCENTS)}`}
                     key={feature.title}
                     {...revealProps(index * 0.06, prefersReducedMotion)}
                   >
@@ -759,7 +624,7 @@ function HomePage() {
                   Bass, and Jersey Club, they read the room and keep it moving.
                 </p>
                 <div className="button-row">
-                  <button className="button button--gold" onClick={() => scrollTo("Contact")}>
+                  <button className="button button--primary" onClick={() => scrollTo("Contact")}>
                     Book Us
                   </button>
                   <a className="button button--outline" href="mailto:events@kavapyramids.com">
@@ -767,7 +632,7 @@ function HomePage() {
                   </a>
                 </div>
               </motion.div>
-              <motion.div className="press__details" {...revealProps(0.12, prefersReducedMotion)}>
+              <motion.div className="press__details accent-purple" {...revealProps(0.12, prefersReducedMotion)}>
                 <SectionLabel>Known For</SectionLabel>
                 {[
                   "High energy crowd engagement",
@@ -785,7 +650,7 @@ function HomePage() {
           </Container>
         </section>
 
-        <section className="trusted section section--compact">
+        <section className="trusted section section--compact accent-purple">
           <Container>
             <SectionHeading label="Trusted By" title="Stages That Know Our Energy" align="center" />
             <div className="trusted__grid">
@@ -796,7 +661,7 @@ function HomePage() {
                   : {};
                 return (
                   <Tag
-                    className="trusted-card"
+                    className={`trusted-card ${cycleAccent(index, CARD_ACCENTS)}`}
                     key={venue.name}
                     {...linkProps}
                     {...revealProps(index * 0.06, prefersReducedMotion)}
@@ -820,7 +685,7 @@ function HomePage() {
             <SectionHeading label="Gig History" title="Every Stage, Every City" />
             <div className="gig-history__grid">
               {VENUES.map((group, index) => (
-                <motion.article key={group.country} {...revealProps(index * 0.1, prefersReducedMotion)}>
+                <motion.article className={cycleAccent(index, GIG_ACCENTS)} key={group.country} {...revealProps(index * 0.1, prefersReducedMotion)}>
                   <SectionLabel>{group.country}</SectionLabel>
                   {group.cities.map((city) => <p key={city}>{city}</p>)}
                 </motion.article>
@@ -843,7 +708,7 @@ function HomePage() {
                 <p>Thanks for reaching out. Your enquiry has been sent successfully and we'll get back to you as soon as possible.
                   You can also contact us directly via email if you have any urgent questions or additional information to share.
                 </p>
-                <a className="button button--gold" href="mailto:events@kavapyramids.com">Open Email</a>
+                <a className="button button--primary" href="mailto:events@kavapyramids.com">Open Email</a>
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
@@ -891,7 +756,7 @@ function HomePage() {
                   />
                 </label>
                 <button
-                  className="button button--gold form-submit"
+                  className="button button--primary form-submit"
                   type="submit"
                   disabled={isSubmitting}
                 >

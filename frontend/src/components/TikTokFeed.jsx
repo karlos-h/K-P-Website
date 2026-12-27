@@ -1,52 +1,55 @@
-import { useEffect } from "react";
-import { Music2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Play } from "lucide-react";
+import { formatViews, topByViews } from "../lib/tiktok";
 
-// HOW TO ACTIVATE THIS COMPONENT:
-// 1. Go to https://www.sociablekit.com/tiktok-feed-widget/ and sign up (free tier, no credit card)
-// 2. Connect/enter your TikTok profile @kavaxpyramids to create a new TikTok feed widget
-// 3. Click "Embed on website" and copy the Embed ID shown in the generated snippet
-// 4. Paste the Embed ID into SOCIABLEKIT_EMBED_ID below
-// 5. That's it — the feed will auto-refresh whenever you post on TikTok
-
-const SOCIABLEKIT_EMBED_ID = "25695197";
+// SociableKit keeps this file in sync with @kavaxpyramids. We read its data
+// directly instead of loading its widget, so we control the order and the look.
+const FEED_URL = "https://data.accentapi.com/feed/25695197.json";
+const POST_COUNT = 6;
 
 export default function TikTokFeed() {
-  useEffect(() => {
-    if (!SOCIABLEKIT_EMBED_ID) return;
+  const [posts, setPosts] = useState([]);
+  const [failed, setFailed] = useState(false);
 
-    // Dynamically load the SociableKit widget script once (avoids duplicate loads)
-    if (!document.querySelector('script[src*="sociablekit.com"]')) {
-      const script = document.createElement("script");
-      script.src = "https://widgets.sociablekit.com/tiktok-feed/widget.js";
-      script.defer = true;
-      document.head.appendChild(script);
-    }
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(FEED_URL, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`TikTok feed returned ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        const top = topByViews(data.posts, POST_COUNT);
+        setPosts(top);
+        setFailed(top.length === 0);
+      })
+      .catch((error) => {
+        if (error.name === "AbortError") return;
+        console.error("TikTok feed failed to load:", error);
+        setFailed(true);
+      });
+    return () => controller.abort();
   }, []);
 
-  if (!SOCIABLEKIT_EMBED_ID) {
-    return (
-      <div className="social-feed social-feed--placeholder">
-        <div className="social-feed__placeholder-grid">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="social-feed__placeholder-item">
-              <Music2 size={20} />
-            </div>
-          ))}
-        </div>
-        <p className="social-feed__setup-note">
-          <Music2 size={14} />
-          Connect <strong>@kavaxpyramids</strong> on{" "}
-          <a href="https://www.sociablekit.com/tiktok-feed-widget/" target="_blank" rel="noreferrer">SociableKit</a>{" "}
-          and paste your Embed ID into <code>TikTokFeed.jsx</code> to activate.
-        </p>
-      </div>
-    );
+  if (failed) {
+    return <p className="feed-grid__note">Our TikToks aren't loading right now. Tap Follow on TikTok to watch them there.</p>;
   }
 
   return (
-    <div className="social-feed">
-      {/* SociableKit widget renders here once the script loads and finds this element */}
-      <div className="sk-tiktok-feed" data-embed-id={SOCIABLEKIT_EMBED_ID} />
+    <div className="feed-grid">
+      {posts.map((post) => (
+        <a
+          className="feed-grid__tile"
+          key={post.id}
+          href={post.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Watch on TikTok, ${formatViews(post.views)} views`}
+        >
+          <img src={post.image} alt="" loading="lazy" />
+          <span><Play size={12} fill="currentColor" /> {formatViews(post.views)}</span>
+        </a>
+      ))}
     </div>
   );
 }

@@ -210,7 +210,7 @@ export default function CrowdPovModal({ onClose }) {
             <span className="crowd-modal__icon"><Camera size={32} /></span>
             <h2>Thanks — your photo's been submitted for review!</h2>
             <p>We'll take a look before it goes live on the site.</p>
-            <button type="button" className="button button--gold" onClick={resetForm}>
+            <button type="button" className="button button--primary" onClick={resetForm}>
               Submit another photo
             </button>
           </div>
@@ -293,7 +293,7 @@ export default function CrowdPovModal({ onClose }) {
                 <p className="crowd-modal__error">{error || CAP_MESSAGE}</p>
               )}
 
-              <button className="button button--gold" type="submit" disabled={!ready}>
+              <button className="button button--primary" type="submit" disabled={!ready}>
                 {submitLabel}
               </button>
             </form>

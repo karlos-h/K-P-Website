@@ -150,7 +150,7 @@ export default function AdminDashboard() {
         {activeTab === 'enquiries' && <>
         <div style={{ ...s.statsRow, ...(isMobile ? s.statsRowMobile : {}) }}>
           {[
-            { label: 'Total', value: counts.all, color: '#C9A84C' },
+            { label: 'Total', value: counts.all, color: 'var(--accent)' },
             { label: 'New', value: counts.new, color: '#5b9cf6' },
             { label: 'Reviewed', value: counts.reviewed, color: '#888' },
             { label: 'Booked', value: counts.booked, color: '#5ec97a' },
@@ -287,7 +287,7 @@ const s = {
   // Shared 44px minimum for controls that are otherwise sized by padding alone.
   touchTarget: { minHeight: '44px' },
   topbarLeft: { display: 'flex', alignItems: 'center', gap: '1rem' },
-  logo: { fontFamily: "'Playfair Display', serif", color: '#C9A84C', fontSize: '1.1rem', letterSpacing: '0.1em' },
+  logo: { fontFamily: "'Playfair Display', serif", color: 'var(--accent)', fontSize: '1.1rem', letterSpacing: '0.1em' },
   topbarTitle: { color: '#555', fontSize: '0.75rem', letterSpacing: '0.1em' },
   topbarRight: { display: 'flex', alignItems: 'center', gap: '1.25rem' },
   userEmail: { color: '#444', fontSize: '0.75rem' },
@@ -310,14 +310,14 @@ const s = {
   tableTitle: { fontSize: '1rem', fontWeight: 500 },
   filters: { display: 'flex', gap: '0.5rem', flexWrap: 'wrap' },
   filterBtn: { background: 'transparent', border: '1px solid #222', color: '#555', padding: '0.35rem 0.85rem', fontSize: '0.7rem', cursor: 'pointer', fontFamily: 'inherit' },
-  filterBtnActive: { borderColor: '#C9A84C', color: '#C9A84C' },
+  filterBtnActive: { borderColor: 'var(--accent)', color: 'var(--accent)' },
   empty: { color: '#444', padding: '3rem', textAlign: 'center', fontSize: '0.85rem' },
   tableWrap: { overflowX: 'auto' },
   table: { width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem' },
   th: { textAlign: 'left', padding: '0.75rem 1rem', color: '#444', fontSize: '0.65rem', letterSpacing: '0.12em', textTransform: 'uppercase', borderBottom: '1px solid #1a1a1a', whiteSpace: 'nowrap' },
   tr: { borderBottom: '1px solid #111', transition: 'background 0.15s' },
   td: { padding: '0.85rem 1rem', color: '#777', verticalAlign: 'top' },
-  emailLink: { color: '#C9A84C', textDecoration: 'none' },
+  emailLink: { color: 'var(--accent)', textDecoration: 'none' },
   msgClamp: { display: '-webkit-box', WebkitLineClamp: 6, WebkitBoxOrient: 'vertical', overflow: 'hidden', lineHeight: 1.5, color: '#555' },
   statusSelect: { background: '#111', border: '1px solid #222', padding: '0.3rem 0.5rem', fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit', outline: 'none' },
   // 1rem is the floor that stops iOS Safari zooming the page on focus.

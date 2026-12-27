@@ -564,7 +564,7 @@ const touchTarget = { minHeight: "44px" };
 
 const c = {
   touchTarget,
-  queueLabel: { fontSize: "0.62rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "#C9A84C", margin: "0 0 1.25rem" },
+  queueLabel: { fontSize: "0.62rem", letterSpacing: "0.15em", textTransform: "uppercase", color: "var(--accent)", margin: "0 0 1.25rem" },
   errorBanner: { background: "rgba(224,92,92,0.1)", border: "1px solid rgba(224,92,92,0.3)", color: "#e07070", padding: "0.65rem 1rem", fontSize: "0.78rem", marginBottom: "1rem" },
   confirmBox: { background: "#0d0d0d", border: "1px solid rgba(224,92,92,0.3)", padding: "1.25rem 1.5rem", marginBottom: "1.25rem" },
   reasonInput: { width: "100%", boxSizing: "border-box", background: "#111", border: "1px solid #222", color: "#f0ece3", padding: "0.5rem 0.65rem", fontSize: "0.8rem", fontFamily: "inherit", resize: "vertical", marginBottom: "0.85rem" },
@@ -589,7 +589,7 @@ const c = {
   cardActions: { display: "flex", gap: "0.5rem", padding: "0 0.85rem 0.85rem" },
   // Wider gap between Approve/Reject so the bigger touch targets don't crowd each other.
   cardActionsMobile: { gap: "1rem" },
-  approveBtn: { flex: 1, background: "#C9A84C", border: "none", color: "#090909", padding: "0.5rem 0.75rem", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
+  approveBtn: { flex: 1, background: "var(--accent)", border: "none", color: "#090909", padding: "0.5rem 0.75rem", fontSize: "0.68rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
   approveBtnMobile: { ...touchTarget, padding: "0.85rem 0.9rem", fontSize: "0.78rem" },
   rejectBtn: { background: "transparent", border: "1px solid #3a1a1a", color: "#7a3a3a", padding: "0.5rem 0.75rem", fontSize: "0.68rem", letterSpacing: "0.1em", textTransform: "uppercase", cursor: "pointer", fontFamily: "inherit" },
   rejectBtnMobile: { ...touchTarget, padding: "0.85rem 0.9rem", fontSize: "0.78rem" },

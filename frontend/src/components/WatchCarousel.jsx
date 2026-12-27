@@ -114,11 +114,27 @@ async function fetchLatestFromYouTube() {
   return sortByNewest(fullSets);
 }
 
+const thumbnailUrl = (youtubeId) => `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`;
+
+// Private and deleted videos have no thumbnail: YouTube sends a 120px grey
+// stand-in instead of the usual 480px image. A failed request (offline, blocked)
+// proves nothing, so the video stays.
+const BLANK_THUMBNAIL_WIDTH = 120;
+function isWatchable(video) {
+  if (!video.youtube_id) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image.naturalWidth > BLANK_THUMBNAIL_WIDTH);
+    image.onerror = () => resolve(true);
+    image.src = thumbnailUrl(video.youtube_id);
+  });
+}
+
 function VideoCard({ video, delay, reduceMotion, isActive, onPlay }) {
   const hasVideo = Boolean(video.youtube_id);
   const dateLabel = formatDate(video.published_date);
   const thumb =
-    video.thumbnail || (hasVideo ? `https://img.youtube.com/vi/${video.youtube_id}/hqdefault.jpg` : null);
+    video.thumbnail || (hasVideo ? thumbnailUrl(video.youtube_id) : null);
 
   return (
     <motion.article className="video-card" {...revealProps(delay, reduceMotion)}>
@@ -198,7 +214,9 @@ export default function WatchCarousel() {
       // window, so the curated table supplies any older sets it misses (and
       // everything when the feed is down). No extra YouTube quota either way.
       const liveIds = new Set(latest.map((video) => video.youtube_id));
-      const merged = [...latest, ...curated.filter((video) => !liveIds.has(video.youtube_id))];
+      const older = curated.filter((video) => !liveIds.has(video.youtube_id));
+      const watchable = await Promise.all(older.map(isWatchable));
+      const merged = [...latest, ...older.filter((_, index) => watchable[index])];
 
       // Nothing from either source: keep the placeholder set already in state.
       if (!cancelled && merged.length > 0) setVideos(merged);
